@@ -1,0 +1,76 @@
+# Node
+/node_modules/
+/npm-debug.log*
+/yarn-debug.log*
+/pnpm-debug.log*
+
+# Bun
+/.bun
+essential.lock
+
+# Build output
+/dist/
+/build/
+/out/
+/lib/
+
+# Vite / general
+/.vite/
+/.cache/
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*.local
+.env.local
+!.env.example
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Tests / coverage
+/coverage/
+/coverage/**
+.nyc_output/
+
+# Misc
+*.tmp
+*.temp
+*.cache
+
+# Git
+.gitignore.local
+
+# Lockfiles — ignore common lockfiles (remove these lines if you prefer to commit them)
+bun.lockb
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Optional: ignore build or output folders from frameworks
+/.parcel-cache/
+/.next/
+
+# Ignore TypeScript declaration build output
+/**/*.d.ts
+
+# Keep this at the bottom to allow repo-specific overrides
+# End of .gitignore
