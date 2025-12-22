@@ -1,3 +1,5 @@
+![PassPlex](https://raw.githubusercontent.com/iamsayedanowar/PassPlex/refs/heads/main/GRP.png)
+
 # PassPlex
 
 PassPlex is a client-side, privacy-first password and passphrase generator built with React, TypeScript, Vite and Tailwind CSS. It generates cryptographically-strong passwords in the browser (using the Web Crypto API) and keeps everything local nothing is sent to any server by default.
