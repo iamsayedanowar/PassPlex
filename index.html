@@ -1,20 +1,149 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PassPlex - Secure Password Generator</title>
-    <meta name="description" content="Generate strong and secure passwords with advanced customization. All passwords are generated locally in your browser using cryptographically secure methods." />
-  <meta name="author" content="PassPlex" />
+<html lang="en" class="dark">
 
-  <meta property="og:title" content="PassPlex - Secure Password Generator" />
-    <meta property="og:description" content="Generate strong and secure passwords with advanced customization. All passwords are generated locally in your browser." />
-    <meta property="og:type" content="website" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <meta name="description"
+    content="Create secure passwords and Diceware passphrases instantly. Features unbiased randomness, real-time Shannon entropy, and 100% private client-side generation." />
+  <meta name="keywords"
+    content="password generator, secure password generator, random password generator, strong password generator, free password generator, online password generator, advanced password generator, cryptographically secure password generator, CSPRNG password generator, random password creator, custom password generator, complex password generator, bulk password generator, batch password generator, multiple password generator, diceware passphrase generator, random passphrase generator, secure passphrase generator, free passphrase generator, memorable passphrase generator, diceware password generator, random word passphrase generator, client-side password generator, browser-based password generator, offline password generator, private password generator, privacy-focused password generator, no-tracking password generator, local password generator, web crypto password generator, cryptographic random password generator, unbiased password generator, zero modulo bias password generator, password entropy calculator, password strength calculator, password strength checker, password entropy checker, Shannon entropy calculator, password complexity checker, password security analyzer, password crack time calculator, high entropy password generator, high security password generator, alphanumeric password generator, custom length password generator, password generator with symbols, password generator with numbers, random PIN generator, random string generator, secure token generator, cryptographic token generator, password creation tool, password maker, strong passphrase creator, multi-word password generator, pronounceable password generator, password generator without registration, password generator without internet, zero-knowledge password generator" />
+  <meta name="author" content="Sayed Anowar" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- CANONICAL URL -->
+  <link rel="canonical" href="https://passplex.netlify.app/" />
+
+  <!-- Theme & Color Scheme -->
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0d1312" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="application-name" content="PassPlex" />
+  <meta name="apple-mobile-web-app-title" content="PassPlex" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- OPEN GRAPH META TAGS -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://passplex.netlify.app/" />
+  <meta property="og:title" content="PassPlex - Cryptographic Random Password Generator" />
+  <meta property="og:description"
+    content="Create secure passwords and Diceware passphrases instantly. Features unbiased randomness, real-time Shannon entropy, and 100% private client-side generation." />
+  <meta property="og:site_name" content="PassPlex" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_IN" />
+  <meta property="og:image" content="https://passplex.netlify.app/og.png" />
+  <meta property="og:image:alt" content="PassPlex - Cryptographic Random Password Generator" />
+
+  <!-- TWITTER CARD META TAGS -->
   <meta name="twitter:card" content="summary_large_image" />
-  </head>
+  <meta name="twitter:url" content="https://passplex.netlify.app/" />
+  <meta name="twitter:title" content="PassPlex - Cryptographic Random Password Generator" />
+  <meta name="twitter:description"
+    content="Create secure passwords and Diceware passphrases instantly. Features unbiased randomness, real-time Shannon entropy, and 100% private client-side generation." />
+  <meta name="twitter:image" content="https://passplex.netlify.app/og.png" />
+  <meta name="twitter:image:alt" content="PassPlex - Cryptographic Random Password Generator" />
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+  <!-- FAVICON -->
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+
+  <!-- MANIFEST -->
+  <link rel="manifest" href="/favicon/manifest.json">
+
+  <!-- STRUCTURED DATA MARKUP -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "WebSite",
+      "name": "PassPlex",
+      "url": "https://passplex.netlify.app/",
+      "title": "PassPlex - Cryptographic Random Password Generator",
+      "description": "Create secure passwords and Diceware passphrases instantly. Features unbiased randomness, real-time Shannon entropy,  and 100% private client-side generation.",
+      "applicationCategory": "Password Generator",
+      "featureList": [
+        "Hardware-grade randomness using the Web Crypto API.",
+        "Uniform random generation with zero modulo bias.",
+        "Diceware passphrase generation using the EFF wordlist.",
+        "Real-time Shannon entropy calculations.",
+        "Offline password strength analysis with breach-detection heuristics.",
+        "Bulk password generation with custom exclusions and CSV/JSON export.",
+        "Zero server tracking with temporary, memory-only processing."
+      ]
+    }
+  </script>
+
+  <title>PassPlex - Cryptographic Random Password Generator</title>
+</head>
+
+<body class="min-h-screen bg-background font-sans antialiased text-foreground">
+  <!-- Crawlable noscript fallback for bots and accessibility -->
+  <noscript>
+    <div
+      style="max-width: 800px; margin: 40px auto; padding: 24px; font-family: system-ui, -apple-system, sans-serif; color: #f2f5f4; background: #0f1715; border: 1px solid #20332d; border-radius: 8px;">
+
+      <!-- Primary H1 optimized for core search intent -->
+      <h1 style="font-size: 28px; margin-bottom: 12px; color: #10b981;">
+        PassPlex | Secure Cryptographic Random Password & Diceware Passphrase Generator
+      </h1>
+
+      <!-- Keyword-rich lead paragraph targeting user intent -->
+      <p style="font-size: 16px; line-height: 1.6; color: #9db5ad;">
+        <strong>PassPlex</strong> is a free, 100% client-side <strong>cryptographic password generator</strong> and
+        <strong>secure passphrase creator</strong> designed to generate uncrackable credentials locally in your browser.
+        Utilizing the Web Crypto API, PassPlex guarantees zero modulo bias, real-time Shannon entropy analysis, NIST
+        compliance, and absolute zero server-side telemetry or logging.
+      </p>
+
+      <!-- Semantic keyword section for primary tool offerings -->
+      <h2 style="font-size: 20px; margin-top: 24px; color: #f2f5f4;">Free Online Password Security Tools</h2>
+      <ul style="line-height: 1.8; color: #9db5ad; padding-left: 20px;">
+        <li><strong>Custom Random Password Generator:</strong> Hardware-based CSPRNG generation supporting custom
+          lengths up to 512 characters, custom character inclusion/exclusion rules, and live Shannon entropy scoring.
+        </li>
+        <li><strong>Diceware Passphrase Generator:</strong> Create memorable, high-entropy multi-word passphrases backed
+          by the official Electronic Frontier Foundation (EFF) wordlists (7,776 words).</li>
+        <li><strong>Bulk / Batch Password Generator:</strong> Generate multiple secure cryptographic credentials
+          simultaneously with instant CSV and JSON export functionality.</li>
+        <li><strong>Password Strength & Entropy Auditor:</strong> Analyze your existing passwords offline for
+          brute-force resistance time estimates and common breach dictionary checks.</li>
+      </ul>
+
+      <!-- Technical authority section for high-intent search queries -->
+      <h2 style="font-size: 20px; margin-top: 24px; color: #f2f5f4;">Why Choose Client-Side CSPRNG Generation?</h2>
+      <p style="line-height: 1.6; color: #9db5ad;">
+        Traditional or poorly built web tools suffer from statistical flaws like <strong>modulo bias</strong> (caused by
+        standard <code>rand % pool</code> algorithms). PassPlex completely eliminates statistical skew through rigorous
+        <strong>rejection sampling</strong> via <code>window.crypto.getRandomValues()</code>, adhering strictly to
+        <strong>NIST SP 800-63B</strong> digital identity guidelines for authenticator assurance.
+      </p>
+
+      <!-- SEO Internal Linking / FAQ Anchor Text Strategy -->
+      <h2 style="font-size: 20px; margin-top: 24px; color: #f2f5f4;">Frequently Asked Questions</h2>
+      <div style="line-height: 1.6; color: #9db5ad; margin-bottom: 16px;">
+        <p><strong>Is PassPlex safe and private?</strong> Yes. Because it runs entirely client-side using JavaScript,
+          your generated passwords never touch our servers or get transmitted over the network.</p>
+        <p><strong>What makes a password cryptographically secure?</strong> A secure password requires high length,
+          immense character variety, and true cryptographic randomness (CSPRNG) rather than pseudo-random number
+          generators (PRNG) like Math.random().</p>
+      </div>
+
+      <!-- Clear UX notification for non-JS users -->
+      <p style="margin-top: 16px; font-size: 13px; color: #5e7a70; border-top: 1px solid #20332d; padding-top: 12px;">
+        <em>Please enable JavaScript in your browser settings to interact with the live PassPlex cryptographic password
+          generator application.</em>
+      </p>
+    </div>
+  </noscript>
+
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

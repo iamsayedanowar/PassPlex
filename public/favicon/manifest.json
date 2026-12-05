@@ -1,0 +1,53 @@
+{
+    "name": "PassPlex",
+    "short_name": "PassPlex",
+    "display": "standalone",
+    "scope": "/",
+    "start_url": "/",
+    "theme_color": "#",
+    "background_color": "#",
+    "icons": [
+        {
+            "src": "https://passplex.netlify.app/favicon/x48.png",
+            "sizes": "48x48",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "https://passplex.netlify.app/favicon/x72.png",
+            "sizes": "72x72",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "https://passplex.netlify.app/favicon/x96.png",
+            "sizes": "96x96",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "https://passplex.netlify.app/favicon/x128.png",
+            "sizes": "128x128",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "https://passplex.netlify.app/favicon/x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "https://passplex.netlify.app/favicon/x384.png",
+            "sizes": "384x384",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "https://passplex.netlify.app/favicon/x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
