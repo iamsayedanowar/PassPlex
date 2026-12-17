@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useId } from 'react';
 import { useTheme } from '@/context/useTheme';
-import { Moon, Sun, Command, Menu, X, ShieldCheck } from 'lucide-react';
+import { Moon, Sun, Command, Menu, X, ShieldCheck, KeyRound, HelpCircle, ChevronRight } from 'lucide-react';
 import { PassPlexLogo } from './PassPlexLogo';
 import { Button } from './ui/button';
 import { Dialog } from './ui/dialog';
@@ -9,26 +9,127 @@ interface HeaderProps {
   onSelectTab?: (tabId: string) => void;
 }
 
+const NAV_ITEMS = [
+  {
+    section: 'studio' as const,
+    href: '#studio',
+    tabId: 'generator',
+    desktopLabel: 'Studio',
+    mobileTitle: 'Credential Studio',
+    mobileSubtitle: 'Password, passphrase & batch',
+    Icon: KeyRound,
+  },
+  {
+    section: 'architecture' as const,
+    href: '#architecture',
+    anchorId: 'architecture',
+    desktopLabel: 'Architecture',
+    mobileTitle: 'Cryptographic Architecture',
+    mobileSubtitle: 'Rejection sampling & CSPRNG',
+    Icon: ShieldCheck,
+  },
+  {
+    section: 'faq' as const,
+    href: '#faq',
+    anchorId: 'faq',
+    desktopLabel: 'FAQ',
+    mobileTitle: 'FAQ',
+    mobileSubtitle: 'Privacy & security model',
+    Icon: HelpCircle,
+  },
+];
+
 const HeaderComponent: React.FC<HeaderProps> = ({
   onSelectTab,
 }) => {
   const { theme, toggleTheme } = useTheme();
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<'studio' | 'architecture' | 'faq'>('studio');
+  const menuRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+  const hasNativePopover =
+    typeof HTMLElement !== 'undefined' && Object.hasOwn(HTMLElement.prototype, 'popover');
 
-  // Close mobile drawer on Escape key press
+  // Synchronize native `popover="auto"` attribute between narrow and wide layouts
   useEffect(() => {
+    const menuEl = menuRef.current;
+    if (!menuEl || !hasNativePopover) return;
+
+    const mq = window.matchMedia('(min-width: 768px)');
+    const syncLayout = () => {
+      if (mq.matches) {
+        if (menuEl.matches(':popover-open')) {
+          menuEl.hidePopover();
+        }
+        menuEl.removeAttribute('popover');
+        setMobileMenuOpen(false);
+      } else {
+        menuEl.setAttribute('popover', 'auto');
+      }
+    };
+
+    syncLayout();
+    mq.addEventListener('change', syncLayout);
+    return () => mq.removeEventListener('change', syncLayout);
+  }, [hasNativePopover]);
+
+  // Keep React state synced with native Popover API toggle events
+  useEffect(() => {
+    const menuEl = menuRef.current;
+    if (!menuEl || !hasNativePopover) return;
+
+    const handleToggle = (e: Event) => {
+      const toggleEvent = e as ToggleEvent;
+      setMobileMenuOpen(toggleEvent.newState === 'open');
+    };
+
+    menuEl.addEventListener('toggle', handleToggle);
+    return () => menuEl.removeEventListener('toggle', handleToggle);
+  }, [hasNativePopover]);
+
+  // Fallback Escape + outside-click dismissal when native Popover API is unavailable
+  useEffect(() => {
+    if (hasNativePopover || !mobileMenuOpen) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    const handlePointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(target) &&
+        triggerRef.current &&
+        !triggerRef.current.contains(target)
+      ) {
         setMobileMenuOpen(false);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
 
-  const handleNavClick = (tabId?: string, anchorId?: string) => {
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [hasNativePopover, mobileMenuOpen]);
+
+  const closeMenu = () => {
+    const menuEl = menuRef.current;
+    if (hasNativePopover && menuEl && menuEl.matches(':popover-open')) {
+      menuEl.hidePopover();
+    }
     setMobileMenuOpen(false);
+  };
+
+  const handleNavClick = (section: 'studio' | 'architecture' | 'faq', tabId?: string, anchorId?: string) => {
+    closeMenu();
+    setActiveSection(section);
 
     if (tabId && onSelectTab) {
       onSelectTab(tabId);
@@ -46,21 +147,25 @@ const HeaderComponent: React.FC<HeaderProps> = ({
     }
   };
 
+  const popoverTriggerProps = hasNativePopover
+    ? ({ popoverTarget: menuId, popoverTargetAction: 'toggle' } as Record<string, string>)
+    : { onClick: () => setMobileMenuOpen((prev) => !prev) };
+
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
         {/* Brand */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center mr-auto md:mr-0">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-2.5 group cursor-pointer"
+            className="flex items-center gap-2.5 group cursor-pointer rounded-(--radius) focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             aria-label="PassPlex Home — Cryptographic Password Generator"
           >
-            <PassPlexLogo className="h-4 w-auto shrink-0" />
+            <PassPlexLogo className="h-5 sm:h-[22px] w-auto shrink-0" />
             <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground px-1.5 py-0.5 rounded-[max(0px,calc(var(--radius)-1px))] bg-muted/70 border border-border">
               <ShieldCheck className="w-3 h-3 text-primary" aria-hidden="true" />
               <span>v2.4.0</span>
@@ -68,44 +173,89 @@ const HeaderComponent: React.FC<HeaderProps> = ({
           </a>
         </div>
 
-        {/* Center Navigation Links with crawlable anchors */}
-        <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-6 text-xs text-muted-foreground font-sans">
-          <a
-            href="#studio"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('generator');
-            }}
-            className="hover:text-foreground transition-colors cursor-pointer"
+        {/* Unified Single Navigation Landmark (inline on md+, native anchored popover on mobile) */}
+        <nav aria-label="Primary" className="order-3 md:order-2 flex items-center">
+          <button
+            ref={triggerRef}
+            type="button"
+            aria-expanded={mobileMenuOpen}
+            aria-controls={menuId}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="site-menu-trigger md:hidden inline-flex items-center justify-center gap-1.5 h-8 px-2.5 text-xs font-medium text-foreground rounded-(--radius) border border-border bg-card hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring cursor-pointer"
+            {...popoverTriggerProps}
           >
-            Studio
-          </a>
-          <a
-            href="#architecture"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick(undefined, 'architecture');
-            }}
-            className="hover:text-foreground transition-colors cursor-pointer"
+            {mobileMenuOpen ? (
+              <X className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            ) : (
+              <Menu className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            )}
+            <span>Menu</span>
+          </button>
+
+          <div
+            ref={menuRef}
+            id={menuId}
+            data-fallback-open={!hasNativePopover && mobileMenuOpen ? 'true' : undefined}
+            className="site-menu-popover max-md:bg-card max-md:text-card-foreground max-md:border max-md:border-border max-md:rounded-[calc(var(--radius)+4px)] max-md:p-1.5 max-md:shadow-xl"
           >
-            Architecture
-          </a>
-          <a
-            href="#faq"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick(undefined, 'faq');
-            }}
-            className="hover:text-foreground transition-colors cursor-pointer"
-          >
-            FAQ
-          </a>
+            <ul className="flex flex-col md:flex-row md:items-center gap-1 md:gap-6 text-xs font-sans">
+              {NAV_ITEMS.map(({ section, href, tabId, anchorId, desktopLabel, mobileTitle, mobileSubtitle, Icon }) => (
+                <li key={section}>
+                  <a
+                    href={href}
+                    aria-current={activeSection === section ? 'location' : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(section, tabId, anchorId);
+                    }}
+                    className="group flex items-center justify-between md:inline-flex gap-3 px-2.5 py-2.5 md:px-0 md:py-1 rounded-[max(0px,calc(var(--radius)+4px-6px))] md:rounded-none hover:bg-muted/70 md:hover:bg-transparent text-muted-foreground hover:text-foreground aria-[current=location]:text-foreground aria-[current=location]:font-medium max-md:aria-[current=location]:bg-muted/50 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="md:hidden flex items-center justify-center w-7 h-7 rounded-(--radius) bg-muted/80 border border-border text-primary shrink-0">
+                        <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                      </span>
+                      <span className="flex flex-col">
+                        <span className="text-foreground md:text-inherit text-[13px] md:text-xs font-medium md:font-normal">
+                          <span className="md:hidden">{mobileTitle}</span>
+                          <span className="hidden md:inline">{desktopLabel}</span>
+                        </span>
+                        <span className="md:hidden text-[11px] text-muted-foreground font-normal">
+                          {mobileSubtitle}
+                        </span>
+                      </span>
+                    </span>
+                    <ChevronRight className="md:hidden w-3.5 h-3.5 text-muted-foreground/70 group-hover:text-foreground transition-colors" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            {/* Mobile Popover Footer */}
+            <div className="md:hidden mt-1.5 pt-2 px-2 pb-1 border-t border-border flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
+                <span>v2.4.0 · Air-gapped</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  closeMenu();
+                  setShowShortcuts(true);
+                }}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-(--radius) border border-border bg-muted/50 hover:bg-muted text-foreground transition-colors cursor-pointer"
+              >
+                <Command className="w-3 h-3" aria-hidden="true" />
+                <span>Shortcuts</span>
+              </button>
+            </div>
+          </div>
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2">
+        <div className="order-2 md:order-3 flex items-center gap-2">
           {/* Keyboard Shortcuts Trigger Button */}
           <button
+            type="button"
             onClick={() => setShowShortcuts(true)}
             className="hidden md:inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-mono text-muted-foreground hover:text-foreground rounded-(--radius) border border-border bg-card hover:bg-muted transition-colors cursor-pointer"
             title="Keyboard shortcuts"
@@ -129,70 +279,8 @@ const HeaderComponent: React.FC<HeaderProps> = ({
               <Moon className="h-4 w-4 text-muted-foreground transition-colors" aria-hidden="true" />
             )}
           </Button>
-
-          {/* Mobile Menu Toggle Button */}
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav"
-            className="md:hidden h-8 w-8 rounded-(--radius) border-border bg-card cursor-pointer"
-          >
-            {mobileMenuOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
-          </Button>
         </div>
       </div>
-
-      {/* Mobile Backdrop & Drawer */}
-      {mobileMenuOpen && (
-        <>
-          <div
-            className="fixed inset-0 top-14 bg-background/60 md:hidden"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
-          <nav
-            id="mobile-nav"
-            aria-label="Mobile Navigation"
-            className="md:hidden absolute top-full left-0 right-0 w-full border-b border-border bg-card px-4 py-3 space-y-2 text-xs font-sans shadow-lg animate-fade-in"
-          >
-            <div className="flex flex-col gap-1">
-              <a
-                href="#studio"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick('generator');
-                }}
-                className="text-left px-2.5 py-2 rounded-[max(0px,calc(var(--radius)-4px))] hover:bg-muted text-foreground cursor-pointer block"
-              >
-                Credential Studio
-              </a>
-              <a
-                href="#architecture"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(undefined, 'architecture');
-                }}
-                className="text-left px-2.5 py-2 rounded-[max(0px,calc(var(--radius)-4px))] hover:bg-muted text-foreground cursor-pointer block"
-              >
-                Cryptographic Architecture
-              </a>
-              <a
-                href="#faq"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(undefined, 'faq');
-                }}
-                className="text-left px-2.5 py-2 rounded-[max(0px,calc(var(--radius)-4px))] hover:bg-muted text-foreground cursor-pointer block"
-              >
-                Frequently Asked Questions
-              </a>
-            </div>
-          </nav>
-        </>
-      )}
 
       {/* Shortcuts Modal */}
       <Dialog
