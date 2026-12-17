@@ -165,7 +165,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
             className="flex items-center gap-2.5 group cursor-pointer rounded-(--radius) focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             aria-label="PassPlex Home — Cryptographic Password Generator"
           >
-            <PassPlexLogo className="h-5 sm:h-5.5 w-auto shrink-0" />
+            <PassPlexLogo className="h-4 sm:h-5 w-auto shrink-0" />
             <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground px-1.5 py-0.5 rounded-[max(0px,calc(var(--radius)-1px))] bg-muted/70 border border-border">
               <ShieldCheck className="w-3 h-3 text-primary" aria-hidden="true" />
               <span>v2.4.0</span>
