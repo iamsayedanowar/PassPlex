@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">PassPlex symbol (white reversed)</title>
+<g id="symbol">
+  <path fill="#FFFFFF" d="M45.5 25.5 H82.5 V92.5 H45.5 Z"/>
+  <path fill="#FFFFFF" d="M103.5 25.5 H187.38 L210.5 48.62 V123.38 L187.38 146.5 H45.5 V113.5 H170.5 V58.5 H103.5 Z"/>
+  <path fill="#FFFFFF" d="M45.5 167.5 H82.5 V230.5 H45.5 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">PassPlex symbol (small-size cut)</title>
+<g id="symbol">
+  <path fill="#10B981" d="M40 24 H82 V88 H40 Z"/>
+  <path fill="#10B981" d="M106 24 H190 L216 50 V126 L190 152 H40 V112 H174 V62 H106 Z"/>
+  <path fill="#10B981" d="M40 176 H82 V232 H40 Z"/>
+  </g>
+</svg>

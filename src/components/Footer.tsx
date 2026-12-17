@@ -1,5 +1,6 @@
 import React from 'react';
-import { Lock, Copyright } from 'lucide-react';
+import { Copyright } from 'lucide-react';
+import { PassPlexLogo } from './PassPlexLogo';
 
 interface FooterProps {
   onSelectTab?: (tabId: string) => void;
@@ -28,18 +29,13 @@ const FooterComponent: React.FC<FooterProps> = ({ onSelectTab }) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Col 1: Brand */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <div className="p-1 rounded-[var(--radius)] bg-primary text-primary-foreground">
-                <Lock className="w-3.5 h-3.5" />
-              </div>
-              <span className="text-foreground font-semibold text-base tracking-tight">
-                Pass<span className="text-primary font-normal">Plex</span>
-              </span>
+            <div>
+              <PassPlexLogo className="h-4 w-auto" />
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
               Client-side cryptographic random password generator. Built with kernel-level hardware entropy, zero modulo bias, and zero network transmission.
             </p>
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[var(--radius)] bg-muted/60 text-muted-foreground border border-border font-mono text-[11px]">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-(--radius) bg-muted/60 text-muted-foreground border border-border font-mono text-[11px]">
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               <span>Air-gapped &amp; 100% Private</span>
             </div>

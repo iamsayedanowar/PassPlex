@@ -4,8 +4,8 @@
     "display": "standalone",
     "scope": "/",
     "start_url": "/",
-    "theme_color": "#",
-    "background_color": "#",
+    "theme_color": "#0d1312",
+    "background_color": "#0d1312",
     "icons": [
         {
             "src": "https://passplex.netlify.app/favicon/x48.png",

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '@/context/useTheme';
-import { Moon, Sun, Lock, Command, Menu, X, ShieldCheck } from 'lucide-react';
+import { Moon, Sun, Command, Menu, X, ShieldCheck } from 'lucide-react';
+import { PassPlexLogo } from './PassPlexLogo';
 import { Button } from './ui/button';
 import { Dialog } from './ui/dialog';
 
@@ -59,19 +60,11 @@ const HeaderComponent: React.FC<HeaderProps> = ({
             className="flex items-center gap-2.5 group cursor-pointer"
             aria-label="PassPlex Home — Cryptographic Password Generator"
           >
-            <div className="flex items-center justify-center w-7 h-7 rounded-[var(--radius)] bg-primary text-primary-foreground shadow-2xs">
-              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-base tracking-tight text-foreground font-sans">
-                Pass<span className="text-primary font-normal">Plex</span>
-              </span>
-              <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground px-1.5 py-0.5 rounded-[max(0px,calc(var(--radius)-1px))] bg-muted/70 border border-border">
-                <ShieldCheck className="w-3 h-3 text-primary" aria-hidden="true" />
-                <span>v2.4.0</span>
-              </span>
-            </div>
+            <PassPlexLogo className="h-4 w-auto shrink-0" />
+            <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground px-1.5 py-0.5 rounded-[max(0px,calc(var(--radius)-1px))] bg-muted/70 border border-border">
+              <ShieldCheck className="w-3 h-3 text-primary" aria-hidden="true" />
+              <span>v2.4.0</span>
+            </span>
           </a>
         </div>
 
@@ -114,7 +107,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
           {/* Keyboard Shortcuts Trigger Button */}
           <button
             onClick={() => setShowShortcuts(true)}
-            className="hidden md:inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-mono text-muted-foreground hover:text-foreground rounded-[var(--radius)] border border-border bg-card hover:bg-muted transition-colors cursor-pointer"
+            className="hidden md:inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-mono text-muted-foreground hover:text-foreground rounded-(--radius) border border-border bg-card hover:bg-muted transition-colors cursor-pointer"
             title="Keyboard shortcuts"
             aria-label="View keyboard shortcuts"
           >
@@ -128,7 +121,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
             size="icon"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="h-8 w-8 rounded-[var(--radius)] border-border bg-card hover:bg-muted cursor-pointer"
+            className="h-8 w-8 rounded-(--radius) border-border bg-card hover:bg-muted cursor-pointer"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4 text-muted-foreground transition-colors" aria-hidden="true" />
@@ -145,7 +138,7 @@ const HeaderComponent: React.FC<HeaderProps> = ({
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav"
-            className="md:hidden h-8 w-8 rounded-[var(--radius)] border-border bg-card cursor-pointer"
+            className="md:hidden h-8 w-8 rounded-(--radius) border-border bg-card cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
           </Button>

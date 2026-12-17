@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">PassPlex symbol (dark mode)</title>
+<g id="symbol">
+  <path fill="#F7F7F4" d="M44 24 H84 V94 H44 Z"/>
+  <path fill="#10B981" d="M102 24 H188 L212 48 V124 L188 148 H44 V112 H172 V60 H102 Z"/>
+  <path fill="#F7F7F4" d="M44 166 H84 V232 H44 Z"/>
+  </g>
+</svg>
